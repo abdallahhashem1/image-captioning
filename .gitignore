@@ -1,0 +1,26 @@
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/
+
+# Dataset
+Data/flickr8k/Images/
+
+# Extracted Features
+features/*.pt
+
+# Model Checkpoints
+checkpoints/
+*.pth
+
+# OS
+.DS_Store
+Thumbs.db
