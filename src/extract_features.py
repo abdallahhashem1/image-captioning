@@ -1,10 +1,21 @@
 
 import torch
 from torch.utils.data import DataLoader
-
 from dataset import FlickrDataset
 from image_preprocessing import transform, captions_path, images_path
 from feature_extractor import ResNetFeatureExtractor
+
+from configuration.config_loader import load_config, get_project_path
+
+
+# Load configuration
+config = load_config()
+
+
+# Features output path
+features_path = get_project_path(
+    config["dataset"]["features_path"]
+)
 
 
 def extract_all_features():
@@ -19,9 +30,9 @@ def extract_all_features():
     # Create DataLoader
     dataloader = DataLoader(
         dataset,
-        batch_size=16,
+        batch_size=config["dataloader"]["batch_size"],
         shuffle=False,
-        num_workers=0
+        num_workers=config["dataloader"]["num_workers"]
     )
 
     # Initialize ResNet50
@@ -50,11 +61,20 @@ def extract_all_features():
         "image_names": list(dataset.image_names)
     }
 
-    torch.save(data, r"C:\Users\Abdullah\PyCharmMiscProject\image-captioning\features\flickr8k_features.pt")
+    # Create output directory if it does not exist
+    features_path.parent.mkdir(parents=True, exist_ok=True)
+
+    torch.save(data, features_path)
 
     print("\nFeature extraction completed!")
     print("Features shape:", all_features.shape)
+    print("Saved to:", features_path)
 
 
 if __name__ == "__main__":
-    extract_all_features()
+    # extract_all_features()
+    print("Captions path:", captions_path)
+    print("Images path:", images_path)
+    print("Features path:", features_path)
+    print("Batch size:", config["dataloader"]["batch_size"])
+    print("Num workers:", config["dataloader"]["num_workers"])

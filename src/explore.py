@@ -4,7 +4,14 @@ from PIL import Image
 import os
 import pandas as pd
 
+from configuration.config_loader import load_config, get_project_path
 
+
+# Load configuration
+config = load_config()
+
+captions_path = get_project_path(config["dataset"]["captions_path"])
+images_path = get_project_path(config["dataset"]["images_path"])
 
 def test_data():
     """
@@ -15,7 +22,7 @@ def test_data():
     Images with more than 5 captions: 0
     :return:
     """
-    captions_df = pd.read_csv(r"C:\Users\Abdullah\PyCharmMiscProject\image-captioning\Data\flickr8k\captions.txt")
+    captions_df = pd.read_csv(captions_path)
     print(captions_df.head(10))
     print("\nDataset Shape:")
     print(captions_df.shape)
@@ -38,14 +45,11 @@ def test_data():
 
 def show_image():
 
-    captions_df = pd.read_csv(r"C:\Users\Abdullah\PyCharmMiscProject\image-captioning\Data\flickr8k\captions.txt")
+    captions_df = pd.read_csv(captions_path)
     random_index = np.random.randint(0, len(captions_df))
     image_name = captions_df["image"].iloc[random_index]
 
-    image_path = os.path.join(
-        r"C:\Users\Abdullah\PyCharmMiscProject\image-captioning\Data\flickr8k\Images",
-        image_name
-    )
+    image_path = os.path.join(images_path, image_name)
 
     image = Image.open(image_path)
 
