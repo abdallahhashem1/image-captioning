@@ -5,6 +5,7 @@ dataset:
   captions_path: "Data/flickr8k/captions.txt"
   images_path: "Data/flickr8k/Images"
   features_path: "features/flickr8k_features.pt"
+  spatial_features_path: "features/flickr8k_spatial_features.pt"
 
 # Image Configuration
 image:
@@ -35,5 +36,5 @@ model:
 
 # Training Configuration
 training:
-  epochs: 30
+  epochs: 5
   learning_rate: 0.001

@@ -11,7 +11,6 @@ from configuration.config_loader import load_config, get_project_path
 # Load configuration
 config = load_config()
 
-
 # Features output path
 features_path = get_project_path(
     config["dataset"]["features_path"]
@@ -72,9 +71,4 @@ def extract_all_features():
 
 
 if __name__ == "__main__":
-    # extract_all_features()
-    print("Captions path:", captions_path)
-    print("Images path:", images_path)
-    print("Features path:", features_path)
-    print("Batch size:", config["dataloader"]["batch_size"])
-    print("Num workers:", config["dataloader"]["num_workers"])
+    extract_all_features()
