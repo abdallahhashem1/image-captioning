@@ -5,7 +5,6 @@ dataset:
   captions_path: "Data/flickr8k/captions.txt"
   images_path: "Data/flickr8k/Images"
   features_path: "features/flickr8k_features.pt"
-  spatial_features_path: "features/flickr8k_spatial_features.pt"
 
 # Image Configuration
 image:
@@ -26,15 +25,36 @@ dataloader:
   batch_size: 16
   num_workers: 0
 
-# Model Configuration
+# Model Configuration - Baseline LSTM
 model:
   cnn: ResNet50
   embedding_dim: 256
-  hidden_dim: 512
+  hidden_dim: 384
   num_layers: 1
   dropout: 0.5
 
 # Training Configuration
 training:
-  epochs: 5
-  learning_rate: 0.001
+  epochs: 30
+  learning_rate: 0.01
+
+  # Optimizer
+  weight_decay: 0.01
+
+  # Loss Function
+  label_smoothing: 0.10
+
+  # Gradient Clipping
+  grad_clip: 5.0
+
+  # Early Stopping
+  early_stopping_patience: 5
+
+  # Learning Rate Scheduler
+  lr_scheduler_factor: 0.5
+  lr_scheduler_patience: 1
+  min_lr: 0.00001
+
+  # Checkpoint
+  checkpoint_path: "checkpoints/baseline_384_best_model.pth"
+  save_optimizer: true

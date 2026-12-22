@@ -1,8 +1,8 @@
 
-
 import json
+
 from src.vocabulary import Vocabulary
-from configuration.config_loader import load_config, get_project_path
+from configuration.config_loader import get_project_path
 
 
 def save_preprocessing_artifacts(
@@ -10,16 +10,15 @@ def save_preprocessing_artifacts(
     max_caption_length,
     train_images,
     val_images,
-    test_images
+    test_images,
+    split_config
 ):
-
     # Create artifacts directory
     artifacts_dir = get_project_path("artifacts")
     artifacts_dir.mkdir(parents=True, exist_ok=True)
 
     # Prepare artifact data
     artifacts = {
-
         "vocabulary": {
             "word2idx": vocab.word2idx,
             "idx2word": {
@@ -38,7 +37,7 @@ def save_preprocessing_artifacts(
             "test": [str(name) for name in test_images]
         },
 
-        "split_config": load_config()["split"]
+        "split_config": split_config
     }
 
     # Save artifacts
@@ -58,12 +57,16 @@ def save_preprocessing_artifacts(
     print("Maximum caption length:", max_caption_length)
 
 
-
 def load_preprocessing_artifacts():
 
     artifacts_path = get_project_path(
         "artifacts/preprocessing_artifacts.json"
     )
+
+    if not artifacts_path.exists():
+        raise FileNotFoundError(
+            "Preprocessing artifacts not found."
+        )
 
     with open(artifacts_path, "r", encoding="utf-8") as file:
         artifacts = json.load(file)
@@ -80,12 +83,13 @@ def load_preprocessing_artifacts():
         for idx, word in artifacts["vocabulary"]["idx2word"].items()
     }
 
-    # Validate vocabulary size
+    # Validate vocabulary
     if len(vocab) != artifacts["vocabulary"]["vocab_size"]:
         raise ValueError("Vocabulary size mismatch!")
+
+    if len(vocab.word2idx) != len(vocab.idx2word):
+        raise ValueError("Vocabulary mappings have different sizes.")
 
     max_caption_length = artifacts["max_caption_length"]
 
     return vocab, max_caption_length, artifacts
-
-

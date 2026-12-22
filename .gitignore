@@ -17,10 +17,16 @@ Data/flickr8k/Images/
 # Extracted Features
 features/*.pt
 
-# Model Checkpoints
-checkpoints/
-*.pth
 
 # OS
 .DS_Store
 Thumbs.db
+
+# Dataset images and extracted features
+Data/Data_30K/flickr30k-images/
+features/*.pt
+
+src/archive_1/
+archive/
+Data/Data_30K/flickr30k-images/
+features/

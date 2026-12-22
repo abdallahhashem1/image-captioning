@@ -1,0 +1,178 @@
+[
+    {
+        "epoch": 1,
+        "learning_rate": 0.001,
+        "train_loss": 4.65882,
+        "train_eval_nll": 3.25307,
+        "val_nll": 3.34439,
+        "generalization_gap": 0.09132
+    },
+    {
+        "epoch": 2,
+        "learning_rate": 0.001,
+        "train_loss": 4.27412,
+        "train_eval_nll": 3.05346,
+        "val_nll": 3.21971,
+        "generalization_gap": 0.16625
+    },
+    {
+        "epoch": 3,
+        "learning_rate": 0.001,
+        "train_loss": 4.16073,
+        "train_eval_nll": 2.95014,
+        "val_nll": 3.16166,
+        "generalization_gap": 0.21152
+    },
+    {
+        "epoch": 4,
+        "learning_rate": 0.001,
+        "train_loss": 4.08988,
+        "train_eval_nll": 2.81798,
+        "val_nll": 3.12933,
+        "generalization_gap": 0.31135
+    },
+    {
+        "epoch": 5,
+        "learning_rate": 0.001,
+        "train_loss": 4.04016,
+        "train_eval_nll": 2.77771,
+        "val_nll": 3.10796,
+        "generalization_gap": 0.33025
+    },
+    {
+        "epoch": 6,
+        "learning_rate": 0.001,
+        "train_loss": 4.00008,
+        "train_eval_nll": 2.66905,
+        "val_nll": 3.09722,
+        "generalization_gap": 0.42817
+    },
+    {
+        "epoch": 7,
+        "learning_rate": 0.001,
+        "train_loss": 3.96839,
+        "train_eval_nll": 2.74454,
+        "val_nll": 3.0818,
+        "generalization_gap": 0.33726
+    },
+    {
+        "epoch": 8,
+        "learning_rate": 0.001,
+        "train_loss": 3.94032,
+        "train_eval_nll": 2.65948,
+        "val_nll": 3.0748,
+        "generalization_gap": 0.41532
+    },
+    {
+        "epoch": 9,
+        "learning_rate": 0.001,
+        "train_loss": 3.91741,
+        "train_eval_nll": 2.71099,
+        "val_nll": 3.07233,
+        "generalization_gap": 0.36134
+    },
+    {
+        "epoch": 10,
+        "learning_rate": 0.001,
+        "train_loss": 3.89817,
+        "train_eval_nll": 2.68827,
+        "val_nll": 3.0711,
+        "generalization_gap": 0.38283
+    },
+    {
+        "epoch": 11,
+        "learning_rate": 0.001,
+        "train_loss": 3.87935,
+        "train_eval_nll": 2.60469,
+        "val_nll": 3.06702,
+        "generalization_gap": 0.46233
+    },
+    {
+        "epoch": 12,
+        "learning_rate": 0.001,
+        "train_loss": 3.86185,
+        "train_eval_nll": 2.56712,
+        "val_nll": 3.06028,
+        "generalization_gap": 0.49317
+    },
+    {
+        "epoch": 13,
+        "learning_rate": 0.001,
+        "train_loss": 3.84736,
+        "train_eval_nll": 2.56677,
+        "val_nll": 3.0566,
+        "generalization_gap": 0.48983
+    },
+    {
+        "epoch": 14,
+        "learning_rate": 0.001,
+        "train_loss": 3.8332,
+        "train_eval_nll": 2.50194,
+        "val_nll": 3.05499,
+        "generalization_gap": 0.55305
+    },
+    {
+        "epoch": 15,
+        "learning_rate": 0.001,
+        "train_loss": 3.82347,
+        "train_eval_nll": 2.5245,
+        "val_nll": 3.05724,
+        "generalization_gap": 0.53274
+    },
+    {
+        "epoch": 16,
+        "learning_rate": 0.001,
+        "train_loss": 3.81381,
+        "train_eval_nll": 2.57294,
+        "val_nll": 3.05517,
+        "generalization_gap": 0.48223
+    },
+    {
+        "epoch": 17,
+        "learning_rate": 0.0005,
+        "train_loss": 3.71883,
+        "train_eval_nll": 2.41977,
+        "val_nll": 3.03053,
+        "generalization_gap": 0.61076
+    },
+    {
+        "epoch": 18,
+        "learning_rate": 0.0005,
+        "train_loss": 3.68779,
+        "train_eval_nll": 2.38288,
+        "val_nll": 3.03693,
+        "generalization_gap": 0.65404
+    },
+    {
+        "epoch": 19,
+        "learning_rate": 0.0005,
+        "train_loss": 3.6707,
+        "train_eval_nll": 2.40184,
+        "val_nll": 3.037,
+        "generalization_gap": 0.63516
+    },
+    {
+        "epoch": 20,
+        "learning_rate": 0.00025,
+        "train_loss": 3.60996,
+        "train_eval_nll": 2.34586,
+        "val_nll": 3.03584,
+        "generalization_gap": 0.68999
+    },
+    {
+        "epoch": 21,
+        "learning_rate": 0.00025,
+        "train_loss": 3.59311,
+        "train_eval_nll": 2.39669,
+        "val_nll": 3.03926,
+        "generalization_gap": 0.64257
+    },
+    {
+        "epoch": 22,
+        "learning_rate": 0.000125,
+        "train_loss": 3.55722,
+        "train_eval_nll": 2.26118,
+        "val_nll": 3.03931,
+        "generalization_gap": 0.77813
+    }
+]

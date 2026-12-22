@@ -1,5 +1,5 @@
 
-import torch
+
 import torch.nn as nn
 
 
@@ -79,6 +79,7 @@ class ImageCaptioningDecoder(nn.Module):
         return h0, c0
 
     def forward(self, image_features, captions):
+
         # Convert caption token IDs into embeddings
         embeddings = self.embedding(captions)
 
@@ -99,3 +100,19 @@ class ImageCaptioningDecoder(nn.Module):
 
         return outputs
 
+
+def build_decoder_from_config(config, vocab):
+
+    model_config = config["model"]
+    image_config = config["image"]
+
+    model = ImageCaptioningDecoder(
+        vocab_size=len(vocab),
+        feature_dim=image_config["feature_dim"],
+        embedding_dim=model_config["embedding_dim"],
+        hidden_dim=model_config["hidden_dim"],
+        num_layers=model_config["num_layers"],
+        dropout=model_config["dropout"]
+    )
+
+    return model
