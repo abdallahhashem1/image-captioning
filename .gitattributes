@@ -1,1 +1,2 @@
 checkpoints/flickr30k_384_best_model.pth filter=lfs diff=lfs merge=lfs -text
+features/flickr30k_features.pt filter=lfs diff=lfs merge=lfs -text

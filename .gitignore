@@ -30,3 +30,5 @@ src/archive_1/
 archive/
 Data/Data_30K/flickr30k-images/
 features/
+# Local reports
+reports/
