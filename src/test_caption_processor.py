@@ -1,7 +1,5 @@
 
 import json
-from collections import Counter
-
 from configuration.config_loader import get_project_path
 from src.caption_processor import CaptionProcessor
 
