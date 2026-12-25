@@ -1,0 +1,242 @@
+[
+    {
+        "filename": "45543081.jpg",
+        "generated_caption": "a man in a white hat is standing in front of a cart with a basket full of food",
+        "ground_truth": [
+            "Two men sitting on a cart being drawn by a horse down a cobblestone street.",
+            "Two young men riding on a very small horse-drawn wagon full of potatoes.",
+            "Two men are sitting in a horse drawn cart with potatoes in the back.",
+            "Two guys sitting on a car and horse with potatoes in the back.",
+            "Two men on a produce cart driven by a horse."
+        ],
+        "generated_word_count": 19
+    },
+    {
+        "filename": "2072331027.jpg",
+        "generated_caption": "a woman in a blue shirt is sitting on a chair",
+        "ground_truth": [
+            "A Chinese + man and younger boy in some type of worship place worshiping.",
+            "A young boy and an old men involved in some type of ritual ceremony.",
+            "Old woman in yellow holding tissue over young boys head.",
+            "Two Indian men participating in a ceremony.",
+            "Young asian man paying his respects."
+        ],
+        "generated_word_count": 11
+    },
+    {
+        "filename": "118865844.jpg",
+        "generated_caption": "a woman in a white shirt is painting a picture",
+        "ground_truth": [
+            "A woman wearing a pink sweater and eyeglasses is wiping a wooden table with a pink sponge.",
+            "A woman in a pink sweater and an apron, cleaning a table with a sponge.",
+            "A lady with blond-hair and glasses works hard to clean up her table.",
+            "A woman in a pink sweater cleaning a dining table.",
+            "A woman in a pink shirt cleaning a wooden table."
+        ],
+        "generated_word_count": 10
+    },
+    {
+        "filename": "4814335297.jpg",
+        "generated_caption": "a group of people are sitting at a table with a man in a black shirt and a woman in a white shirt",
+        "ground_truth": [
+            "A middle-aged man with a backpack playfully pretends to box with younger child who does not look phased.",
+            "A smiling man wearing a backpack holds his fists up in front of a boy in glasses.",
+            "An adult Asian male instructs a group of Asian children.",
+            "An Asian man in a black shirt making a fighting pose",
+            "A group of tourists is excited."
+        ],
+        "generated_word_count": 23
+    },
+    {
+        "filename": "2854959952.jpg",
+        "generated_caption": "a white dog jumps to catch a frisbee",
+        "ground_truth": [
+            "The two dogs, one of which is leaping in the air, are chasing a ball outdoors.",
+            "One dog leaps to catch a softball while another looks on.",
+            "Two small dogs pursuing a ball across a grassy field.",
+            "Two dogs play catch with a ball in a field.",
+            "Two dogs jump for a ball on a green field."
+        ],
+        "generated_word_count": 8
+    },
+    {
+        "filename": "2750185692.jpg",
+        "generated_caption": "a young boy in a blue shirt is sitting in a green chair",
+        "ground_truth": [
+            "Young boy smiles as an extremely large kelly green fly perches on his nose.",
+            "A green beetle is resting upon a freckled nose of a young boy.",
+            "Boy that is outside with a green bug sitting on his nose.",
+            "A boy poses with a large green insect on his nose.",
+            "A boy with a winged bug perched on his nose."
+        ],
+        "generated_word_count": 13
+    },
+    {
+        "filename": "2678668581.jpg",
+        "generated_caption": "a group of people are sitting around a table in a park",
+        "ground_truth": [
+            "People gather under a white tent while some sit at tables.",
+            "People sitting at tables at some sort of festival.",
+            "The people are sitting and mingling near the tent.",
+            "Many people are sitting around a tent outside.",
+            "People are gathered in a park."
+        ],
+        "generated_word_count": 12
+    },
+    {
+        "filename": "2268207503.jpg",
+        "generated_caption": "a man is riding a bicycle down a street",
+        "ground_truth": [
+            "A lady pushes a stroller, behind a child, riding a tricycle, while another child walks along side.",
+            "An old man in a green shirt is walking down a paved path with three small children.",
+            "A man and three kids walk up a paved hill.",
+            "A Family going for a walk in a park.",
+            "A family walks through a park."
+        ],
+        "generated_word_count": 9
+    },
+    {
+        "filename": "4808471657.jpg",
+        "generated_caption": "a man in a blue shirt is standing on a bridge",
+        "ground_truth": [
+            "A woman in a white shirt and blue shorts follows a two people in red shirts up a staircase.",
+            "A group of three people climb a path of wooden stairs up a rocky hill.",
+            "Three people are outside walking up a set of wooden stairs.",
+            "These people are climbing the steps to go the mountain",
+            "People walking up a narrow set of wooden stairs."
+        ],
+        "generated_word_count": 11
+    },
+    {
+        "filename": "202174004.jpg",
+        "generated_caption": "a group of people in a snowy area",
+        "ground_truth": [
+            "Climbers with hiking boots and blue helmets ascend a snow covered mountain.",
+            "A group of hikers are climbing up a snowy mountain.",
+            "A group of people are hiking up an icy hillside.",
+            "Five people in full gear are mountain climbing.",
+            "A group of people are climbing in cold weather."
+        ],
+        "generated_word_count": 8
+    },
+    {
+        "filename": "4687557453.jpg",
+        "generated_caption": "a group of people are gathered around a large statue",
+        "ground_truth": [
+            "Two people in orange shirts sits at a table on the right of a group of people in blue shirts in front an old building.",
+            "A crowd of people sitting at picnic tables in front of a brick, historic-looking building.",
+            "A crowd of people gathered in a public place outdoors sitting at picnic tables.",
+            "This is a large group of people sitting outside on benches.",
+            "People are sitting at tables."
+        ],
+        "generated_word_count": 10
+    },
+    {
+        "filename": "4814332291.jpg",
+        "generated_caption": "a group of people are sitting at a table",
+        "ground_truth": [
+            "A small group of Asian youths gathered on the sidewalk looking into camera and playing around.",
+            "An Asian man makes faces for the camera.",
+            "A group of people all joking around",
+            "A group of young Asian people.",
+            "A boy stands with three girls."
+        ],
+        "generated_word_count": 9
+    },
+    {
+        "filename": "6514004309.jpg",
+        "generated_caption": "a hockey player in a red jersey is trying to block the puck from the opposing team",
+        "ground_truth": [
+            "A hockey game with several players playing their part in preventing or facilitating a goal.",
+            "A hockey game is being played with lots of people watching it.",
+            "Two hockey players trying to score in their opponents goal.",
+            "Four people playing hockey in an ice rink.",
+            "Hockey match between a white and red team."
+        ],
+        "generated_word_count": 17
+    },
+    {
+        "filename": "4031513473.jpg",
+        "generated_caption": "a man is sitting at a table with a microphone in his hand",
+        "ground_truth": [
+            "Two men talking and observing fruit that's on show and for sale at an open fruit market while another woman is also observing the wares.",
+            "A few men stand in the background of fruit market illuminated by red light.",
+            "There are two men standing beside a market of fruits and vegetables.",
+            "Two men selling fruit at a fruit market.",
+            "Merchants and customers at a market."
+        ],
+        "generated_word_count": 13
+    },
+    {
+        "filename": "179828434.jpg",
+        "generated_caption": "a young boy in a yellow shirt is holding a large piece of paper",
+        "ground_truth": [
+            "A little boy is wearing a blue and white shirt while holding a toy animal that is either a crocodile or an alligator.",
+            "A small child wearing a blue and white t-shirt happily holding a yellow plastic alligator.",
+            "A little boy in a light blue shirt playing outside with a toy crocodile.",
+            "A young smiling child holds his toy alligator up to the camera.",
+            "A little boy holding a baby reptile."
+        ],
+        "generated_word_count": 14
+    },
+    {
+        "filename": "435054077.jpg",
+        "generated_caption": "a woman is laying on the grass with a dog",
+        "ground_truth": [
+            "There are several dogs in the field where the girl with the ponytail is sitting down.",
+            "A young woman sits crosslegged beside her purse on the grass among a crowd of dogs.",
+            "A girl in a gray shirt and brown hair relaxes on the lawn as dogs bound around her.",
+            "A woman sitting next to her purse watching dogs at the park.",
+            "Woman sitting in the grass with many dogs around her."
+        ],
+        "generated_word_count": 10
+    },
+    {
+        "filename": "3430607596.jpg",
+        "generated_caption": "a boy in a red swimsuit is jumping into a pool",
+        "ground_truth": [
+            "The boy wearing red shorts is jumping into the river as other children swim.",
+            "The boy in the red shorts jumps into the water to join other people.",
+            "A boy in a red swimsuit jumps into the water to join two people.",
+            "A boy takes a flying leap into the water.",
+            "A boy in a red suit plays in the water."
+        ],
+        "generated_word_count": 11
+    },
+    {
+        "filename": "1255504166.jpg",
+        "generated_caption": "a young boy is jumping into a pool of water",
+        "ground_truth": [
+            "A small child in water with a splash encircling him while the white clouds float over the mountains.",
+            "A little boy is playing in the water with a beautiful sunset and mountains in the background.",
+            "A young boy plays in the water with the mountains in the background.",
+            "A child is splashing in the water",
+            "A boy playing in a lake"
+        ],
+        "generated_word_count": 10
+    },
+    {
+        "filename": "1250181412.jpg",
+        "generated_caption": "a group of people are riding bikes on a trail",
+        "ground_truth": [
+            "Six people ride mountain bikes through a jungle environment.",
+            "Men, surrounded by nature, are riding mountain bikes.",
+            "There are six men mountain biking in a forest terrain.",
+            "Six People riding bikes on a trail in the forest.",
+            "A group of people is bike riding in the woods."
+        ],
+        "generated_word_count": 10
+    },
+    {
+        "filename": "18638572.jpg",
+        "generated_caption": "a man in a white shirt is holding a blue and white flag",
+        "ground_truth": [
+            "A young boy wearing a white tunic, white pants, and a yellow belt is standing on his left leg with his right leg extended in a karate pose.",
+            "One little boy working hard in his martial arts class.",
+            "A child in a white karate outfit practicing a move",
+            "A young boy practices martial arts.",
+            "A young child practicing karate."
+        ],
+        "generated_word_count": 13
+    }
+]
