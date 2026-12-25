@@ -1,128 +1,148 @@
 # 📸 Image Captioning Using Deep Learning
 
-An end-to-end **Image Captioning** project that uses Deep Learning and Computer Vision to automatically generate natural-language descriptions for images.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-Deep%20Learning-EE4C2C?logo=pytorch&logoColor=white)
+![Dataset](https://img.shields.io/badge/Dataset-Flickr30k-6366F1)
+![BLEU-4](https://img.shields.io/badge/Test%20BLEU--4-18.30-10B981)
+[![Streamlit App](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://image-captioning-11.streamlit.app/)
 
-The project combines a **ResNet50 CNN Encoder** with an **LSTM Decoder**, trained using the **Flickr30k dataset**, and provides an interactive web application built with Streamlit.
+An end-to-end **Image Captioning** system built from scratch in **PyTorch** that automatically generates natural-language descriptions for images.
 
+The project combines a pretrained, frozen **ResNet50 CNN Encoder** with an **Init-Inject LSTM Decoder**, trained on the **Flickr30k** benchmark (`31,014` images, `155,070` captions), quantitatively evaluated on the full test set using **BLEU-1..4**, and deployed as an interactive **Streamlit** web application.
+
+---
 
 ## 🌐 Live Demo
 
-Try the deployed application:
+Try the deployed application directly in your browser:
 
-[**Image Captioning Web App**](https://image-captioning-11.streamlit.app/)
+👉 [**Image Captioning Web App**](https://image-captioning-11.streamlit.app/)
 
-Upload an image, generate a caption, and see how the trained model describes its visual content.
+Upload any JPG, JPEG, or PNG image and generate a natural-language description in real time.
 
 ---
 
 ## 📌 Project Overview
 
-Image Captioning is a task that combines Computer Vision and Natural Language Processing (NLP). Its goal is to understand the content of an image and generate a meaningful textual description.
+Image Captioning bridges **Computer Vision (CV)** and **Natural Language Processing (NLP)** by translating visual content into coherent English sentences.
 
-This project implements an encoder-decoder architecture:
+Key engineering highlights of this implementation:
 
-- **Encoder:** Pretrained ResNet50 extracts visual features from the input image.
-- **Decoder:** An LSTM network generates a caption word by word using the extracted image features.
+- **Offline Visual Feature Caching:** Extracts 2048-d ResNet50 features once for all `31,014` images to dramatically speed up sequence training.
+- **Zero Data Leakage:** Vocabulary (`19,411` tokens) and maximum sequence length (`80`) are constructed strictly from `train.json`.
+- **Disciplined Optimization:** Uses Teacher Forcing, label-smoothed Cross-Entropy (`ε = 0.1`) during training vs. unsmoothed token-weighted NLL during evaluation, selective AdamW weight decay, gradient clipping (`5.0`), `ReduceLROnPlateau`, and Early Stopping.
+- **Self-Contained Checkpoints:** Saves model weights, hyperparameters, vocabulary mappings, and `max_caption_length` together for standalone deployment.
 
-The model is implemented using PyTorch, and the application is deployed using Streamlit.
+---
 
 ## 🧠 Model Architecture
 
-The project follows a CNN–RNN Encoder-Decoder architecture.
+The system follows an **Init-Inject CNN–RNN Encoder–Decoder** design.
 
-### 1. CNN Encoder — ResNet50
+### 1. Visual Encoder — Pretrained ResNet50
 
-ResNet50 is used as a pretrained feature extractor.
+- Uses `ResNet50_Weights.DEFAULT` pretrained on ImageNet.
+- Replaces the final 1000-class classification layer (`model.fc`) with `nn.Identity()`.
+- Freezes all encoder weights (`requires_grad = False`) in `eval()` mode to lock ImageNet BatchNorm statistics.
+- Outputs a **2048-dimensional** feature vector per `224×224` RGB image.
 
-- Uses pretrained ImageNet weights.
-- Removes the final classification layer.
-- Freezes the encoder parameters.
-- Extracts a 2048-dimensional feature vector from each image.
+### 2. Language Decoder — Init-Inject LSTM (`models/decoder.py`)
 
-### 2. LSTM Decoder
-
-The LSTM Decoder converts image features into a sequence of words.
-
-Its main components include:
-
-- **Embedding Layer:** Converts word indices into dense vector representations.
-- **Initial Hidden State:** Initialized using image features.
-- **Initial Cell State:** Initialized using image features.
-- **LSTM Layer:** Processes the caption sequence.
-- **Dropout:** Helps reduce overfitting.
-- **Fully Connected Layer:** Predicts the next word from the vocabulary.
+- **Initial State Projections:** Two linear layers (`init_hidden`, `init_cell`) project the 2048-d image feature into initial LSTM states `(h0, c0)` of shape `(1, B, 384)`.
+- **Word Embedding:** Maps `19,411` vocabulary tokens to `256`-d dense vectors.
+- **LSTM Layer:** Single-layer LSTM (`hidden_dim = 384`, `batch_first = True`).
+- **Regularization & Output Head:** `Dropout(0.5)` followed by a fully connected layer (`384 → 19,411`).
+- **Total Trainable Parameters:** `15,002,195` (~15.0M).
 
 ### 3. Caption Generation
 
-The generation process starts with a `<start>` token.
-
-At each step, the decoder predicts the next word. The process continues until the `<end>` token is generated or the maximum caption length is reached.
-
-### Architecture Flow
+Inference uses autoregressive **Greedy Decoding**: the decoder initializes `(h0, c0)` from the image features, starts with `<start>`, and predicts one word at a time until `<end>` is emitted or the maximum caption length (`80`) is reached.
 
 ```text
-             Input Image
-                  |
-                  v
-          Image Preprocessing
-                  |
-                  v
-           ResNet50 Encoder
-                  |
-                  v
+             Input Image (RGB)
+                    │
+                    ▼
+     Resize (224×224) + ImageNet Norm
+                    │
+                    ▼
+       Frozen ResNet50 Encoder
+                    │
+                    ▼
        2048-Dimensional Features
-                  |
-                  v
-            LSTM Decoder
-                  |
-                  v
-          Word-by-Word Prediction
-                  |
-                  v
-          Generated Caption
+              ┌─────┴─────┐
+              ▼           ▼
+       Linear → h0   Linear → c0
+              └─────┬─────┘
+                    ▼
+     Embedding (256) → LSTM (384) → Dropout (0.5) → FC (19,411)
+                    │
+                    ▼
+     Autoregressive Greedy Decoding (<start> → <end>)
+                    │
+                    ▼
+            Generated Caption
 ```
 
 ---
 
-## 📊 Dataset
+## 📊 Evaluation Results
 
-The model is trained using the **Flickr30k Dataset**.
+### Test Set BLEU Scores (`Data/Data_30K/test.json`)
 
-Flickr30k contains images paired with natural-language descriptions, providing training examples for learning the relationship between visual content and text.
+Evaluated across all **1,000 unseen test images** (5 human reference captions per image) using `src/evaluate_flickr30k_metrics.py` with Greedy Decoding:
 
-The project uses separate dataset splits:
+| Metric | Score (%) |
+| :--- | :---: |
+| **BLEU-1** | **58.95** |
+| **BLEU-2** | **40.68** |
+| **BLEU-3** | **27.24** |
+| **BLEU-4** | **18.30** |
 
-- `train.json`
-- `val.json`
-- `test.json`
+### Training & Convergence Summary (`checkpoints/flickr30k_training_history.json`)
 
-The image directory is expected at:
+| Training Metric | Value |
+| :--- | :--- |
+| **Best Epoch** | **17 / 30** *(Early stopped at Epoch 22)* |
+| **Best Validation NLL (Unsmoothed)** | **3.0305** |
+| **Best Validation Perplexity** | **≈ 20.71** (`exp(3.0305)`) |
+| **Trainable Parameters (Decoder)** | **15,002,195** (~15.0M) |
+| **Vocabulary Size / Max Seq Length** | **19,411 tokens / 80** |
+| **Optimizer & Schedule** | Selective `AdamW (lr=1e-3, wd=0.01)` + `ReduceLROnPlateau` |
+
+---
+
+## 🗂️ Dataset
+
+Trained and evaluated on the **Flickr30k** dataset (5 captions per image, zero filename overlap verified via `inspect_flickr30k.py`):
+
+| Split | File | Images | Captions |
+| :--- | :--- | ---: | ---: |
+| **Train** | `Data/Data_30K/train.json` | 29,000 | 145,000 |
+| **Validation** | `Data/Data_30K/val.json` | 1,014 | 5,070 |
+| **Test** | `Data/Data_30K/test.json` | 1,000 | 5,000 |
+| **Total** | — | **31,014** | **155,070** |
+
+The raw image directory is expected at:
 
 ```text
 Data/Data_30K/flickr30k-images/
 ```
 
-**Note:** The dataset images are not included in this repository. You need to obtain the Flickr30k dataset separately and place the files in the expected directory structure.
+> **Note:** Raw dataset images are excluded from this repository. Pre-extracted ResNet50 features (`features/flickr30k_features.pt`) and the trained checkpoint (`checkpoints/flickr30k_384_best_model.pth`) are tracked via **Git LFS**.
 
 ---
 
 ## 🛠️ Technologies & Libraries
 
-| Technology           | Purpose                            |
-| -------------------- | ---------------------------------- |
-| Python               | Main programming language          |
-| PyTorch              | Deep Learning framework            |
-| Torchvision          | ResNet50 and image transformations |
-| ResNet50             | Visual feature extraction          |
-| LSTM                 | Caption sequence generation        |
-| NumPy                | Numerical operations               |
-| Pandas               | Data processing                    |
-| Pillow               | Image loading and processing       |
-| OpenCV               | Image processing                   |
-| Scikit-learn         | Machine Learning utilities         |
-| Matplotlib & Seaborn | Visualization                      |
-| Streamlit            | Interactive web application        |
-| PyYAML               | Configuration management           |
+| Technology | Purpose |
+| :--- | :--- |
+| **Python** | Core programming language |
+| **PyTorch & Torchvision** | ResNet50 encoder, LSTM decoder, training & image transforms |
+| **Pillow & OpenCV** | Image loading and processing |
+| **NumPy & Pandas** | Numerical and tabular data utilities |
+| **PyYAML** | Centralized configuration (`configuration/config_flickr30k.yaml`) |
+| **Streamlit** | Interactive web application & cloud deployment |
+| **tqdm** | Progress tracking for extraction and evaluation |
 
 ---
 
@@ -131,9 +151,10 @@ Data/Data_30K/flickr30k-images/
 ```text
 image-captioning/
 │
-├── app.py
+├── app.py                              # Deployed Streamlit web application
 ├── requirements.txt
 ├── README.md
+├── .gitattributes                      # Git LFS tracking for .pth and .pt
 ├── .gitignore
 │
 ├── Data/
@@ -141,85 +162,60 @@ image-captioning/
 │       ├── train.json
 │       ├── val.json
 │       ├── test.json
-│       └── flickr30k-images/
-│
-├── artifacts/
-│   └── preprocessing_artifacts.json
+│       └── flickr30k-images/           # (Local dataset images, gitignored)
 │
 ├── checkpoints/
-│   ├── flickr30k_384_best_model.pth
-│   └── flickr30k_training_history.json
+│   ├── flickr30k_384_best_model.pth    # Best trained checkpoint (Git LFS)
+│   └── flickr30k_training_history.json # Logged per-epoch training telemetry
 │
 ├── configuration/
-│   ├── __init__.py
-│   ├── config.yaml
-│   ├── config_flickr30k.yaml
+│   ├── config_flickr30k.yaml           # Active Flickr30k hyperparameters & paths
+│   ├── config.yaml                     # Legacy Flickr8k config
 │   └── config_loader.py
 │
 ├── features/
-│   └── flickr30k_features.pt
+│   └── flickr30k_features.pt           # Cached (31014, 2048) ResNet50 features (Git LFS)
 │
 ├── models/
-│   └── decoder.py
+│   └── decoder.py                      # ImageCaptioningDecoder (Init-Inject LSTM)
 │
 ├── src/
-│   ├── __init__.py
-│   ├── caption_processor.py
-│   ├── evaluate_flickr30k_generation.py
-│   ├── extract_flickr30k_features.py
-│   ├── flickr30k_dataloader.py
-│   ├── flickr30k_dataset.py
-│   ├── flickr30k_feature_dataset.py
-│   ├── generate_flickr30k.py
-│   ├── image_preprocessing.py
-│   ├── inspect_flickr30k_checkpoint.py
-│   ├── inspect_flickr30k_features.py
-│   ├── predict_flickr30k.py
-│   ├── test_caption_processor.py
-│   ├── test_flickr30k_feature_dataset.py
-│   ├── test_flickr30k_generation.py
-│   ├── test_flickr30k_model.py
-│   ├── test_flickr30k_training_step.py
-│   └── train_flickr30k.py
-│
-├── inspect_flickr30k.py
-├── test_decoder.py
-├── test_flickr30k_dataset.py
-├── test_flickr30k_features.py
-└── test_resnet.py
+│   ├── image_preprocessing.py          # 224×224 RGB + ImageNet normalization
+│   ├── feature_extractor.py            # Frozen pretrained ResNet50 extractor
+│   ├── extract_flickr30k_features.py   # Offline feature extraction pipeline
+│   ├── caption_processor.py            # Regex tokenizer, train-only vocab, padding
+│   ├── flickr30k_dataset.py            # Raw image dataset for extraction
+│   ├── flickr30k_feature_dataset.py    # Flattened (feature, caption) dataset
+│   ├── flickr30k_dataloader.py         # Train/Val/Test DataLoader builder
+│   ├── train_flickr30k.py              # Training loop, AdamW, scheduler, early stop
+│   ├── generate_flickr30k.py           # Checkpoint loader & Greedy Decoding
+│   ├── predict_flickr30k.py            # Interactive CLI caption predictor
+│   ├── evaluate_flickr30k_metrics.py   # Full test-set BLEU-1..4 evaluation
+│   ├── evaluate_flickr30k_generation.py# Qualitative 20-sample test comparison
+
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Installation & Usage
 
 ### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/abdallahhashem1/image-captioning.git
-
 cd image-captioning
 ```
 
-### 2. Create a Virtual Environment
+*(Ensure **Git LFS** is installed so `checkpoints/flickr30k_384_best_model.pth` and `features/flickr30k_features.pt` are downloaded properly: `git lfs pull`.)*
+
+### 2. Create & Activate a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it:
-
-**Windows:**
-
-```bash
-.venv\Scripts\activate
-```
-
-**Linux / macOS:**
-
-```bash
-source .venv/bin/activate
-```
+- **Windows:** `.venv\Scripts\activate`
+- **Linux / macOS:** `source .venv/bin/activate`
 
 ### 3. Install Dependencies
 
@@ -227,64 +223,62 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Prepare the Dataset
-
-Download the Flickr30k dataset and arrange the files according to the dataset paths in:
-
-```text
-configuration/config_flickr30k.yaml
-```
-
-### 5. Run the Application
+### 4. Run the Web Application
 
 ```bash
 streamlit run app.py
 ```
 
-The application will open in your browser.
+### 5. Run Pipeline Scripts (Optional)
+
+```bash
+# Extract ResNet50 features offline (requires raw Flickr30k images)
+python -m src.extract_flickr30k_features
+
+# Train the LSTM decoder on Flickr30k
+python -m src.train_flickr30k
+
+# Evaluate BLEU-1..4 across all 1,000 test images
+python -m src.evaluate_flickr30k_metrics
+
+# Inspect 20 qualitative test samples side-by-side with ground truth
+python -m src.evaluate_flickr30k_generation
+
+# Predict caption for any local image via CLI
+python -m src.predict_flickr30k
+```
 
 ---
 
 ## 🖥️ Web Application
 
-The project includes an interactive Streamlit interface.
+Built with **Streamlit** (`app.py`):
 
-Main features:
+- Upload images in **JPG**, **JPEG**, and **PNG** formats with instant preview.
+- Uses `@st.cache_resource` to load ResNet50 and the LSTM decoder once in memory.
+- Uses `SHA-256` image signatures in `st.session_state` to keep predictions strictly synced with the currently uploaded image.
+- Automatically leverages CUDA GPU when available and falls back smoothly to CPU.
 
-- Upload images in JPG, JPEG, and PNG formats.
-- Preview the uploaded image.
-- Generate an image caption using the trained model.
-- Display the generated caption alongside the input image.
-- Automatically use CUDA when available, otherwise fall back to CPU.
-
-**Live Application:** [Open Image Captioning](https://image-captioning-11.streamlit.app/)
+**Live Application:** [Open Image Captioning Web App](https://image-captioning-11.streamlit.app/)
 
 ---
 
 ## ⚠️ Limitations
 
-- Generated captions depend on the visual patterns learned from the training dataset.
-- Images that differ significantly from the training distribution may produce less accurate descriptions.
-- The model may overlook small objects, fine-grained details, or complex relationships between objects.
+- **Unpruned Vocabulary (`19,411` tokens):** Rare words and typos consume ~83% of trainable parameters in the Embedding and Output FC layers, contributing to overfitting beyond Epoch 17.
+- **Single Static Visual Vector:** Compressing an entire image into one 2048-d vector injected only at `t = 0` can miss fine-grained objects or complex multi-object relationships.
+- **Greedy Decoding:** Choosing `argmax` at each step optimizes locally rather than maximizing full-sentence probability.
+- **Out-of-Distribution Images:** Scenes far from Flickr30k's photography distribution may produce less accurate descriptions.
 
 ---
 
 ## 🔮 Future Improvements
 
-Potential directions for improving the project include:
-
-- Experimenting with different CNN feature extractors.
-- Exploring Attention-based architectures.
-- Experimenting with alternative sequence decoders.
-- Improving data preprocessing and augmentation.
-- Evaluating generated captions using BLEU, METEOR, and CIDEr.
-- Improving generalization to images outside the training dataset.
-
----
-
-## 🎯 Project Goal
-
-The goal of this project is to build an image-to-text generation system from the ground up, understand the CNN–RNN architecture, and deploy the trained model through an accessible web application.
+- Add **Beam Search (`k = 3–5`)** decoding for higher caption fluency without retraining.
+- Extend quantitative evaluation with **METEOR**, **ROUGE-L**, and **CIDEr** alongside BLEU-1..4.
+- Prune infrequent words (`min_freq = 3–5`) to shrink vocabulary size, reduce overfitting, and train `<unk>` robustness.
+- Upgrade to **Bahdanau Soft Attention** over spatial ResNet50 feature maps (`7×7×2048`) or a **ViT/CLIP + Transformer Decoder** architecture.
+- Export a weights-only inference checkpoint (excluding AdamW optimizer state) to cut deployment size from ~180 MB to ~60 MB.
 
 ---
 
@@ -295,7 +289,3 @@ The goal of this project is to build an image-to-text generation system from the
 - GitHub: [@abdallahhashem1](https://github.com/abdallahhashem1)
 - Project Repository: [Image Captioning](https://github.com/abdallahhashem1/image-captioning)
 - Live Demo: [Image Captioning Web App](https://image-captioning-11.streamlit.app/)
-
----
-
-
